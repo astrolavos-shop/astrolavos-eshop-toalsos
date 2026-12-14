@@ -1,0 +1,8 @@
+@font-face{font-family:'Didot';src:url(fonts/didot-greek.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF;font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/manrope-greek-300.woff2) format('woff2');font-weight:300;unicode-range:U+0370-03FF,U+1F00-1FFF;font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/manrope-greek-400.woff2) format('woff2');font-weight:400;unicode-range:U+0370-03FF,U+1F00-1FFF;font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/manrope-greek-500.woff2) format('woff2');font-weight:500;unicode-range:U+0370-03FF,U+1F00-1FFF;font-display:swap}
+@font-face{font-family:'Didot';src:url(fonts/didot-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+20AC;font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/manrope-latin-300.woff2) format('woff2');font-weight:300;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+20AC;font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/manrope-latin-400.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+20AC;font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/manrope-latin-500.woff2) format('woff2');font-weight:500;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+20AC;font-display:swap}

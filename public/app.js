@@ -1,0 +1,78 @@
+// Ενδεικτικά δεδομένα demo. Θα αντικατασταθούν με τον πραγματικό κατάλογο και τιμοκατάλογο.
+const products=[
+ {id:'mel',name:'Μελομακάρονα',cat:'Εποχικά',text:'Με σιρόπι μελιού και καρύδι.',box:3,price:11,art:'melo'},
+ {id:'kour',name:'Κουραμπιέδες',cat:'Εποχικά',text:'Βουτύρου, με καβουρδισμένο αμύγδαλο.',box:3,price:12,art:'kourab'},
+ {id:'koul',name:'Κουλουράκια βουτύρου',cat:'Βουτήματα',text:'Πλεγμένα στο χέρι.',box:4,price:9.5,art:'twist'},
+ {id:'kan',name:'Βουτήματα κανέλας',cat:'Βουτήματα',text:'Τραγανά, για τον καφέ.',box:4,price:9,art:'ring'},
+ {id:'tru',name:'Τρουφάκια σοκολάτας',cat:'Σοκολάτα',text:'Με κακάο, σε ατομικές θήκες.',box:2,price:22,art:'truffle'},
+ {id:'sok',name:'Σοκολατάκια πραλίνας',cat:'Σοκολάτα',text:'Γέμιση φουντουκιού.',box:2,price:26,art:'square'},
+ {id:'amy',name:'Αμυγδαλωτά',cat:'Κεράσματα',text:'Μαλακά, με ανθόνερο.',box:2,price:18,art:'almond'},
+ {id:'tar',name:'Ταρτάκια φρούτων',cat:'Κεράσματα',text:'Με κρέμα, παραγγέλνονται από την προηγούμενη.',box:2,price:19,art:'tart'}
+];
+const C='#4a342a',B='#8a6c39';
+const arts={
+ melo:`<ellipse rx="38" ry="26" fill="#8d5a2b"/><path d="M-22 -4q22 -16 44 0M-20 9q20 -10 40 0" stroke="#c89550" stroke-width="3" fill="none"/>`,
+ kourab:`<circle r="31" fill="#f4f1e8"/><circle r="31" fill="none" stroke="#c9c3b2"/><path d="M-9 -3q9 -12 18 2q-8 12 -18 -2" fill="#c89a62"/>`,
+ twist:`<g fill="#c08a45" stroke="#8d5a2b" stroke-width="1.5">${[-26,-13,0,13,26].map(y=>`<ellipse cy="${y}" rx="${y?(Math.abs(y)>20?11:16):18}" ry="8" transform="rotate(-32 0 ${y})"/>`).join('')}</g>`,
+ ring:`<circle r="23" fill="none" stroke="#9b6431" stroke-width="15"/><circle r="23" fill="none" stroke="#c89550" stroke-width="2" stroke-dasharray="3 9"/>`,
+ truffle:`<circle r="35" fill="none" stroke="${B}" stroke-dasharray="4 4"/><circle r="27" fill="${C}"/><path d="M-14 -10q10 -12 22 -6" stroke="#8b6a58" stroke-width="3" fill="none"/>`,
+ square:`<rect x="-29" y="-29" width="58" height="58" rx="5" fill="#3a251c"/><rect x="-20" y="-20" width="40" height="40" rx="3" fill="${C}"/><path d="M-20 12L12 -20" stroke="${B}" stroke-width="2.5"/>`,
+ almond:`<path d="M0 -36C30 -18 34 30 0 33C-34 30 -30 -18 0 -36Z" fill="#e6d3ad"/><ellipse rx="7" ry="13" fill="#a8743f"/>`,
+ tart:`<circle r="37" fill="#c08a45"/><circle r="28" fill="#f0dfae"/><circle cx="-9" cy="-6" r="10" fill="#8c2f3b"/><circle cx="11" cy="0" r="9" fill="#44507a"/><circle cx="-3" cy="12" r="9" fill="#8c2f3b"/>`
+};
+// Το κουτί της αρχικής: 16 θήκες, μία γεύση ανά σειρά
+const rows=['truffle','kourab','square','almond'];
+let svg='<rect x="6" y="6" width="428" height="428" fill="#22332b" stroke="#b39460" stroke-width="2"/><rect x="18" y="18" width="404" height="404" fill="none" stroke="#b39460" stroke-opacity=".45"/>';
+rows.forEach((a,r)=>{for(let c=0;c<4;c++){const x=70+c*100,y=70+r*100;
+ svg+=`<rect x="${x-46}" y="${y-46}" width="92" height="92" fill="#e9e6da"/><g transform="translate(${x} ${y}) rotate(${(c%2?6:-6)})">${arts[a]}</g>`;}});
+document.getElementById('box').innerHTML=svg;
+
+const $=id=>document.getElementById(id);
+const eur=n=>n.toLocaleString('el-GR',{style:'currency',currency:'EUR'});
+let view='guest',filter='Όλα';
+const cart={},pick={};
+const partner=()=>view==='partner';
+
+function renderFilters(){
+ $('filters').innerHTML=['Όλα',...new Set(products.map(p=>p.cat))].map(c=>`<button type="button" aria-pressed="${c===filter}" data-cat="${c}">${c}</button>`).join('');
+}
+function renderGrid(){
+ $('grid').innerHTML=products.filter(p=>filter==='Όλα'||p.cat===filter).map(p=>`
+ <article class="item">
+  <div class="photo"><svg viewBox="-48 -48 96 96" aria-hidden="true">${arts[p.art]}</svg><span>θέση φωτογραφίας προϊόντος</span></div>
+  <h3>${p.name}</h3><p>${p.text}</p>
+  <div class="price">Κιβώτιο ${p.box} κιλών${partner()?`, ${eur(p.price)} <em>το κιλό</em>`:''}</div>
+  <div class="add">
+   <div class="qty"><button type="button" data-step="-1" data-id="${p.id}" aria-label="Λιγότερα κιβώτια, ${p.name}">−</button><output>${pick[p.id]||1}</output><button type="button" data-step="1" data-id="${p.id}" aria-label="Περισσότερα κιβώτια, ${p.name}">+</button></div>
+   <button type="button" class="btn" data-add="${p.id}">Προσθήκη</button>
+  </div>
+ </article>`).join('');
+}
+function renderCart(){
+ const ids=Object.keys(cart),count=ids.reduce((s,i)=>s+cart[i],0);
+ const name=partner()?'Παραγγελία':'Αίτημα προσφοράς';
+ $('open').textContent=`${name} (${count})`;
+ $('dtitle').textContent=name;
+ let total=0;
+ $('lines').innerHTML=ids.length?ids.map(i=>{const p=products.find(x=>x.id===i),v=p.price*p.box*cart[i];total+=v;
+  return `<div class="line"><span>${p.name}<br><span class="note">${cart[i]} × κιβώτιο ${p.box} κιλών</span></span><span>${partner()?eur(v):''}<br><button type="button" data-remove="${i}">Αφαίρεση</button></span></div>`}).join('')
+  +(partner()?`<div class="total"><span>Εκτίμηση πριν τον ΦΠΑ</span><span>${eur(total)}</span></div><p class="note">Το τελικό ποσό οριστικοποιείται με τη ζύγιση.</p>`:'')
+  :'<p class="note">Δεν έχετε προσθέσει προϊόντα. Διαλέξτε από τον κατάλογο.</p>';
+ $('checkout').hidden=!ids.length;
+ $('paylabel').style.display=partner()?'':'none';
+ $('send').textContent=partner()?'Αποστολή παραγγελίας':'Αποστολή αιτήματος';
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset;
+ if(d.view){view=d.view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===t));renderGrid();renderCart();}
+ if(d.cat){filter=d.cat;renderFilters();renderGrid();}
+ if(d.step){pick[d.id]=Math.max(1,(pick[d.id]||1)+Number(d.step));t.parentNode.querySelector('output').textContent=pick[d.id];}
+ if(d.add){cart[d.add]=(cart[d.add]||0)+(pick[d.add]||1);$('sent').textContent='';renderCart();t.textContent='Προστέθηκε';setTimeout(()=>t.textContent='Προσθήκη',1200);}
+ if(d.remove){delete cart[d.remove];renderCart();}
+});
+$('open').onclick=()=>$('drawer').showModal();
+$('close').onclick=()=>$('drawer').close();
+$('apply').onsubmit=e=>{e.preventDefault();$('applied').textContent='Η αίτηση συμπληρώθηκε σωστά. Στο demo δεν αποστέλλεται.';};
+$('checkout').onsubmit=e=>{e.preventDefault();$('sent').textContent='Η φόρμα συμπληρώθηκε σωστά. Στο demo δεν αποστέλλεται.';};
+renderFilters();renderGrid();renderCart();

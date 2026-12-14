@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Το Άλσος | Χονδρική (demo)</title>
+<meta name="claude:search" content="Demo για e-shop χονδρικής ζαχαροπλαστείου, με κατάλογο, αίτημα παραγγελίας και φόρμα συνεργάτη. Προϊόντα και τιμές είναι ενδεικτικά και τίποτα δεν αποστέλλεται.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo"><div class="wrap">
+  <span>Demo για συζήτηση. Προϊόντα και τιμές είναι ενδεικτικά, τίποτα δεν αποστέλλεται.</span>
+  <span>Προβολή ως <span class="seg"><button type="button" data-view="guest" aria-pressed="true">Επισκέπτης</button><button type="button" data-view="partner" aria-pressed="false">Συνεργάτης</button></span></span>
+</div></div>
+<header><div class="wrap">
+  <nav aria-label="Κύριο μενού"><a href="#catalog">Κατάλογος</a><a href="#workshop">Το εργαστήριο</a><a href="#partner">Συνεργασία</a></nav>
+  <a class="mark" href="#top">Το Άλσος<small>ζαχαροπλαστείο, Ορεστιάδα</small></a>
+  <button type="button" class="orderbtn" id="open"></button>
+</div></header>
+<main id="top">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Γλυκά εργαστηρίου για τη δική σας βιτρίνα</h1>
+      <p>Χονδρική διάθεση σε καφέ, ξενοδοχεία, εστιατόρια και καταστήματα.</p>
+      <a class="btn" href="#catalog">Δείτε τον κατάλογο</a><a class="more" href="#partner">Γίνετε συνεργάτης</a>
+    </div>
+    <div class="boxwrap"><svg id="box" viewBox="0 0 440 440" role="img" aria-label="Σχέδιο: κουτί με γλυκά σε σειρές"></svg></div>
+  </div>
+  <section id="workshop"><div class="wrap intro">
+    <h2>Από το εργαστήριο στην πόρτα σας</h2>
+    <div><p>Εδώ θα μπει η ιστορία του Άλσους με δικά σας λόγια: από πότε λειτουργεί, τι φτιάχνεται καθημερινά και τι το ξεχωρίζει.</p></div>
+  </div></section>
+  <section class="catalog" id="catalog"><div class="wrap">
+    <div class="cat-head"><h2>Κατάλογος</h2><div class="filters" id="filters" role="group" aria-label="Κατηγορίες"></div></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+  <section class="partner" id="partner"><div class="wrap">
+    <div><h2>Γίνετε συνεργάτης</h2><p>Στείλτε μας τα στοιχεία της επιχείρησής σας. Μετά την έγκριση θα βλέπετε τιμές χονδρικής και θα παραγγέλνετε online.</p></div>
+    <form id="apply">
+      <label class="full">Επωνυμία επιχείρησης<input required autocomplete="organization"></label>
+      <label>ΑΦΜ<input inputmode="numeric"></label>
+      <label>Είδος επιχείρησης<select><option>Καφέ</option><option>Ξενοδοχείο</option><option>Εστιατόριο</option><option>Κατάστημα τροφίμων</option><option>Διανομέας</option></select></label>
+      <label>Τηλέφωνο<input type="tel" autocomplete="tel"></label>
+      <label>Email<input type="email" required autocomplete="email"></label>
+      <label class="full">Τι σας ενδιαφέρει<textarea rows="3"></textarea></label>
+      <div class="full"><button class="btn">Αποστολή αίτησης</button></div>
+      <p class="full done" id="applied" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Το Άλσος</strong>Εργαστήριο ζαχαροπλαστικής</div>
+  <div>Εμμανουήλ Ρήγα 2<br>682 00 Ορεστιάδα</div>
+  <div><a href="tel:+302552027738">25520 27738</a></div>
+</div></footer>
+<dialog id="drawer" aria-labelledby="dtitle">
+  <div class="dhead"><h3 id="dtitle"></h3><button type="button" class="close" id="close">Κλείσιμο</button></div>
+  <div id="lines"></div>
+  <form id="checkout">
+    <label>Επιθυμητή ημέρα παράδοσης<input type="date" required></label>
+    <label id="paylabel">Τρόπος πληρωμής<select><option>Τραπεζική κατάθεση</option><option>Πίστωση, κατόπιν συμφωνίας</option><option>Κάρτα (αν ενεργοποιηθεί)</option></select></label>
+    <label>Σχόλια<textarea rows="2"></textarea></label>
+    <button class="btn" id="send"></button>
+    <p class="done" id="sent" role="status"></p>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
