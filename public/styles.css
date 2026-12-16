@@ -1,4 +1,4 @@
-:root{--paper:#f7f7f3;--mist:#e3e7df;--forest:#1f2e27;--cocoa:#4a342a;--brass:#8a6c39;--ink:#19211d;--soft:#5b655f;--line:#cfd4cb;
+:root{--paper:#f7f7f3;--mist:#e3e7df;--forest:#1f2e27;--cocoa:#4a342a;--brass:#8a6c39;--ink:#19211d;--soft:#5b655f;--line:#cfd4cb;--brass-line:rgba(138,108,57,.5);
 --display:'Didot','GFS Didot',Didot,serif;--body:'Manrope',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -24,7 +24,10 @@ header nav a{text-decoration:none}
 header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .mark{font:400 1.75rem/1 var(--display);text-decoration:none;text-align:center;color:var(--forest)}
 .mark small{display:block;font:300 .72rem/1.8 var(--body);color:var(--soft)}
-.orderbtn{justify-self:end;background:none;border:1px solid var(--forest);padding:.5rem 1.1rem;cursor:pointer;font-weight:400;font-size:.9rem}
+.orderbtn{justify-self:end;display:flex;align-items:center;gap:.75rem;background:none;border:1px solid var(--forest);padding:.4rem 1rem .4rem .45rem;cursor:pointer;font-weight:400;font-size:.9rem}
+.orderbtn svg{width:4rem;height:auto;display:block}
+.orderbtn .pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
 .orderbtn:hover{background:var(--forest);color:var(--paper)}
 
 .hero{display:grid;grid-template-columns:1fr 1.05fr;min-height:min(40rem,82vh);background:var(--forest);color:#eef0ea}
@@ -35,20 +38,35 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .btn:hover{background:var(--cocoa);border-color:var(--cocoa)}
 .hero .btn{background:#eef0ea;color:var(--forest);border-color:#eef0ea;margin-right:1.2rem}
 .hero .more{font-size:.95rem;text-underline-offset:6px}
-.boxwrap{display:grid;place-items:center;padding:2.5rem;background:#18241e}
-.boxwrap svg{width:min(100%,32rem);height:auto}
+.boxwrap{display:grid;place-items:center;padding:2.5rem;background:#18241e;overflow:hidden}
+.boxwrap svg{width:min(100%,32rem);height:auto;overflow:visible}
+#lid{transform-box:fill-box;transform-origin:center;animation:lid 1.6s cubic-bezier(.55,.05,.3,1) .8s forwards}
+@keyframes lid{30%{transform:translateY(-14px)}100%{transform:translate(48px,-170px) rotate(9deg);opacity:0}}
 
 section{padding:6rem 0}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
 .intro p{max-width:34rem;color:var(--soft)}
 
-.catalog{padding-top:2rem}
+#workshop{padding-bottom:3.5rem}
+.catalog{padding-top:3.5rem}
+
+/* Κορδέλα: μπρούτζινη γραμμή με φιόγκο στο όριο δύο ενοτήτων */
+.ribbon{position:relative;z-index:1;height:0;display:flex;align-items:center}
+.ribbon::before,.ribbon::after{content:'';flex:1;height:1px;background:var(--brass);transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ribbon::before{transform-origin:right}.ribbon::after{transform-origin:left}
+.ribbon svg{width:4rem;flex:none;opacity:0;transform:scale(.6);transition:opacity .5s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.ribbon.on::before,.ribbon.on::after{transform:scaleX(1)}
+.ribbon.on svg{opacity:1;transform:none}
 .cat-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem;border-bottom:1px solid var(--line);padding-bottom:1.2rem}
 .filters{display:flex;flex-wrap:wrap;gap:1.5rem}
 .filters button{background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;padding:.2rem 0;color:var(--soft);font-weight:400}
 .filters button[aria-pressed=true]{color:var(--ink);border-color:var(--brass)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:3.5rem 2rem;margin-top:2.5rem}
-.item{display:flex;flex-direction:column}
+/* Ο κατάλογος σαν ανοιχτό κουτί: διπλό πλαίσιο και χωρίσματα 1px */
+.boxframe{margin-top:2.5rem;border:1px solid var(--brass);padding:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--brass-line);border:1px solid var(--brass-line)}
+.item{display:flex;flex-direction:column;background:var(--paper);padding:1.4rem 1.4rem 1.6rem}
+.item.empty{display:grid;place-items:center}
+.item.empty::after{content:'';width:42%;aspect-ratio:1;border-radius:50%;border:1px dashed var(--brass-line)}
 .photo{aspect-ratio:4/5;background:var(--mist);display:grid;place-items:center;position:relative;margin-bottom:1.1rem}
 .photo svg{width:58%}
 .photo span{position:absolute;bottom:.7rem;font-size:.75rem;color:var(--soft)}
@@ -95,5 +113,5 @@ dialog::backdrop{background:rgba(25,33,29,.55)}
  section{padding:4rem 0}
  html{scroll-padding-top:8rem}
 }
-@media(max-width:520px){form{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:520px){form{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.boxframe{padding:5px}.orderbtn{gap:.5rem;padding-right:.7rem}.oname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lid{display:none}.orderbtn .pop{animation:none}.ribbon::before,.ribbon::after,.ribbon svg{transition:none}}

@@ -25,11 +25,19 @@ const rows=['truffle','kourab','square','almond'];
 let svg='<rect x="6" y="6" width="428" height="428" fill="#22332b" stroke="#b39460" stroke-width="2"/><rect x="18" y="18" width="404" height="404" fill="none" stroke="#b39460" stroke-opacity=".45"/>';
 rows.forEach((a,r)=>{for(let c=0;c<4;c++){const x=70+c*100,y=70+r*100;
  svg+=`<rect x="${x-46}" y="${y-46}" width="92" height="92" fill="#e9e6da"/><g transform="translate(${x} ${y}) rotate(${(c%2?6:-6)})">${arts[a]}</g>`;}});
+// Καπάκι με κορδέλα: σηκώνεται μία φορά στο φόρτωμα (κρυμμένο με μειωμένη κίνηση, βλ. styles.css)
+svg+=`<g id="lid"><rect x="2" y="2" width="436" height="436" fill="#22332b" stroke="#b39460" stroke-width="2"/><rect x="16" y="16" width="408" height="408" fill="none" stroke="#b39460" stroke-opacity=".45"/>
+ <rect x="205" y="2" width="30" height="436" fill="#b39460"/><rect x="2" y="205" width="436" height="30" fill="#b39460"/>
+ <path d="M209 2V438M231 2V438M2 209H438M2 231H438" stroke="#8a6c39" stroke-opacity=".6"/>
+ <g fill="#c4a36c" stroke="#8a6c39" stroke-width="1.5"><path d="M212 226L188 284L202 278L209 292L224 231Z"/><path d="M228 226L252 284L238 278L231 292L216 231Z"/>
+ <path d="M220 220C184 172 136 190 162 222C176 238 204 230 220 220Z"/><path d="M220 220C256 172 304 190 278 222C264 238 236 230 220 220Z"/>
+ <rect x="208" y="208" width="24" height="24" rx="5" fill="#b39460"/></g></g>`;
 document.getElementById('box').innerHTML=svg;
+document.getElementById('lid').addEventListener('animationend',e=>e.currentTarget.remove());
 
 const $=id=>document.getElementById(id);
 const eur=n=>n.toLocaleString('el-GR',{style:'currency',currency:'EUR'});
-let view='guest',filter='Όλα';
+let view='guest',filter='Όλα',filled=0;
 const cart={},pick={};
 const partner=()=>view==='partner';
 
@@ -47,11 +55,28 @@ function renderGrid(){
    <button type="button" class="btn" data-add="${p.id}">Προσθήκη</button>
   </div>
  </article>`).join('');
+ fillGrid();
+}
+// Κενές θήκες ώστε η τελευταία σειρά του καταλόγου να κλείνει σαν κουτί
+function fillGrid(){
+ const g=$('grid');g.querySelectorAll('.empty').forEach(e=>e.remove());
+ const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length,rest=g.children.length%cols;
+ if(rest)g.insertAdjacentHTML('beforeend','<div class="item empty" aria-hidden="true"></div>'.repeat(cols-rest));
+}
+// Το κουτί της παραγγελίας στο header: μία θήκη για κάθε κιβώτιο, ως 8
+function renderMinibox(){
+ const arts_=Object.keys(cart).flatMap(i=>Array(cart[i]).fill(products.find(p=>p.id===i).art)).slice(0,8);
+ let m='<rect x="1" y="1" width="90" height="46" fill="#22332b" stroke="#b39460" stroke-width="1.5"/>';
+ for(let k=0;k<8;k++){const x=4+(k%4)*21.5,y=4+Math.floor(k/4)*20.5;
+  m+=`<rect x="${x}" y="${y}" width="19.5" height="19.5" fill="#e9e6da"/>`;
+  if(arts_[k])m+=`<g transform="translate(${x+9.75} ${y+9.75})"><g class="${k>=filled?'pop':''}"><g transform="scale(.19)">${arts[arts_[k]]}</g></g></g>`;}
+ $('minibox').innerHTML=m;filled=arts_.length;
 }
 function renderCart(){
  const ids=Object.keys(cart),count=ids.reduce((s,i)=>s+cart[i],0);
  const name=partner()?'Παραγγελία':'Αίτημα προσφοράς';
- $('open').textContent=`${name} (${count})`;
+ $('ordertext').innerHTML=`<span class="oname">${name} </span>(${count})`;
+ renderMinibox();
  $('dtitle').textContent=name;
  let total=0;
  $('lines').innerHTML=ids.length?ids.map(i=>{const p=products.find(x=>x.id===i),v=p.price*p.box*cart[i];total+=v;
@@ -76,3 +101,9 @@ $('close').onclick=()=>$('drawer').close();
 $('apply').onsubmit=e=>{e.preventDefault();$('applied').textContent='Η αίτηση συμπληρώθηκε σωστά. Στο demo δεν αποστέλλεται.';};
 $('checkout').onsubmit=e=>{e.preventDefault();$('sent').textContent='Η φόρμα συμπληρώθηκε σωστά. Στο demo δεν αποστέλλεται.';};
 renderFilters();renderGrid();renderCart();
+addEventListener('resize',fillGrid);
+// Κορδέλες ανάμεσα στις ενότητες: απλώνονται όταν φανούν
+const bow='<svg viewBox="0 0 64 34"><g fill="#f7f7f3" stroke="#8a6c39" stroke-width="1.2"><path d="M30 18L23 32L27 30L29 33L33 19ZM34 18L41 32L37 30L35 33L31 19Z"/><path d="M32 17C22 3 5 7 10 17C13 24 25 21 32 17ZM32 17C42 3 59 7 54 17C51 24 39 21 32 17Z"/><rect x="28.5" y="13.5" width="7" height="7" rx="2"/></g></svg>';
+const ribbons=document.querySelectorAll('.ribbon');ribbons.forEach(r=>r.innerHTML=bow);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});ribbons.forEach(r=>io.observe(r));}
+else ribbons.forEach(r=>r.classList.add('on'));
