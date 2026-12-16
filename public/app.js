@@ -37,7 +37,7 @@ document.getElementById('lid').addEventListener('animationend',e=>e.currentTarge
 
 const $=id=>document.getElementById(id);
 const eur=n=>n.toLocaleString('el-GR',{style:'currency',currency:'EUR'});
-let view='guest',filter='Όλα',filled=0;
+let view='guest',filter='Όλα';
 const cart={},pick={};
 const partner=()=>view==='partner';
 
@@ -63,20 +63,10 @@ function fillGrid(){
  const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length,rest=g.children.length%cols;
  if(rest)g.insertAdjacentHTML('beforeend','<div class="item empty" aria-hidden="true"></div>'.repeat(cols-rest));
 }
-// Το κουτί της παραγγελίας στο header: μία θήκη για κάθε κιβώτιο, ως 8
-function renderMinibox(){
- const arts_=Object.keys(cart).flatMap(i=>Array(cart[i]).fill(products.find(p=>p.id===i).art)).slice(0,8);
- let m='<rect x="1" y="1" width="90" height="46" fill="#22332b" stroke="#b39460" stroke-width="1.5"/>';
- for(let k=0;k<8;k++){const x=4+(k%4)*21.5,y=4+Math.floor(k/4)*20.5;
-  m+=`<rect x="${x}" y="${y}" width="19.5" height="19.5" fill="#e9e6da"/>`;
-  if(arts_[k])m+=`<g transform="translate(${x+9.75} ${y+9.75})"><g class="${k>=filled?'pop':''}"><g transform="scale(.19)">${arts[arts_[k]]}</g></g></g>`;}
- $('minibox').innerHTML=m;filled=arts_.length;
-}
 function renderCart(){
  const ids=Object.keys(cart),count=ids.reduce((s,i)=>s+cart[i],0);
  const name=partner()?'Παραγγελία':'Αίτημα προσφοράς';
  $('ordertext').innerHTML=`<span class="oname">${name} </span>(${count})`;
- renderMinibox();
  $('dtitle').textContent=name;
  let total=0;
  $('lines').innerHTML=ids.length?ids.map(i=>{const p=products.find(x=>x.id===i),v=p.price*p.box*cart[i];total+=v;
@@ -93,10 +83,16 @@ document.addEventListener('click',e=>{
  if(d.view){view=d.view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===t));renderGrid();renderCart();}
  if(d.cat){filter=d.cat;renderFilters();renderGrid();}
  if(d.step){pick[d.id]=Math.max(1,(pick[d.id]||1)+Number(d.step));t.parentNode.querySelector('output').textContent=pick[d.id];}
- if(d.add){cart[d.add]=(cart[d.add]||0)+(pick[d.add]||1);$('sent').textContent='';renderCart();t.textContent='Προστέθηκε';setTimeout(()=>t.textContent='Προσθήκη',1200);}
+ if(d.add){cart[d.add]=(cart[d.add]||0)+(pick[d.add]||1);$('sent').textContent='';renderCart();dropPastry();t.textContent='Προστέθηκε';setTimeout(()=>t.textContent='Προσθήκη',1200);}
  if(d.remove){delete cart[d.remove];renderCart();}
 });
-$('open').onclick=()=>$('drawer').showModal();
+$('open').onclick=$('cakebox').onclick=()=>$('drawer').showModal();
+// Κουτί ζαχαροπλαστείου δίπλα στο κουμπί. Σειρά: καπάκι, πάστα, πρόσοψη, ώστε η πάστα να φαίνεται πάνω από το ανοιχτό καπάκι και να χάνεται μέσα στο κουτί
+$('cakebox').innerHTML=`<g class="lid"><rect x="4" y="17" width="56" height="8" fill="#2b3f35" stroke="#b39460" stroke-width="1.5"/><rect x="29" y="17.75" width="6" height="6.5" fill="#b39460"/>
+ <g fill="#c4a36c" stroke="#8a6c39"><path d="M32 17C26 8 17 10 20.5 15C22.5 18 29 18 32 17ZM32 17C38 8 47 10 43.5 15C41.5 18 35 18 32 17Z"/><rect x="29.8" y="14.3" width="4.4" height="4.4" rx="1.2" fill="#b39460"/></g></g>
+ <g class="pastry"><g transform="translate(21.6 0) scale(1.3)"><rect y="4" width="16" height="10" rx="1" fill="#c08a45"/><rect y="7.5" width="16" height="1.8" fill="#f0dfae"/><rect y="11" width="16" height="1.5" fill="#f0dfae"/><rect y="2" width="16" height="3.4" rx="1.7" fill="#f4f1e8"/><circle cx="8" cy="1.6" r="2.2" fill="#8c2f3b"/></g></g>
+ <g class="body"><rect x="6" y="24" width="52" height="28" fill="#22332b" stroke="#b39460" stroke-width="1.5"/><rect x="29" y="24.75" width="6" height="26.5" fill="#b39460"/></g>`;
+function dropPastry(){const b=$('cakebox');b.classList.remove('drop');b.getBoundingClientRect();b.classList.add('drop');}
 $('close').onclick=()=>$('drawer').close();
 $('apply').onsubmit=e=>{e.preventDefault();$('applied').textContent='Η αίτηση συμπληρώθηκε σωστά. Στο demo δεν αποστέλλεται.';};
 $('checkout').onsubmit=e=>{e.preventDefault();$('sent').textContent='Η φόρμα συμπληρώθηκε σωστά. Στο demo δεν αποστέλλεται.';};

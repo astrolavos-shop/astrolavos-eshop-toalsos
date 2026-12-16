@@ -24,10 +24,18 @@ header nav a{text-decoration:none}
 header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .mark{font:400 1.75rem/1 var(--display);text-decoration:none;text-align:center;color:var(--forest)}
 .mark small{display:block;font:300 .72rem/1.8 var(--body);color:var(--soft)}
-.orderbtn{justify-self:end;display:flex;align-items:center;gap:.75rem;background:none;border:1px solid var(--forest);padding:.4rem 1rem .4rem .45rem;cursor:pointer;font-weight:400;font-size:.9rem}
-.orderbtn svg{width:4rem;height:auto;display:block}
-.orderbtn .pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+.order{justify-self:end;display:flex;align-items:center;gap:1rem}
+.orderbtn{background:none;border:1px solid var(--forest);padding:.5rem 1.1rem;cursor:pointer;font-weight:400;font-size:.9rem}
+/* Κουτί ζαχαροπλαστείου: ανοίγει, μπαίνει πάστα, κλείνει */
+#cakebox{width:3.2rem;height:auto;display:block;overflow:visible;cursor:pointer}
+#cakebox .lid{transform-box:view-box;transform-origin:4px 25px}
+#cakebox .pastry{opacity:0}
+#cakebox.drop .lid{animation:flap 1.9s ease-in-out}
+#cakebox.drop .pastry{animation:fall 1.9s}
+#cakebox.drop{animation:settle 1.9s}
+@keyframes flap{16%,64%{transform:rotate(-42deg)}80%{transform:rotate(3deg)}90%{transform:none}}
+@keyframes fall{0%,14%{opacity:0;transform:translateY(-34px)}26%{opacity:1;transform:translateY(-26px);animation-timing-function:cubic-bezier(.5,0,.8,.5)}60%,100%{opacity:1;transform:translateY(27px)}}
+@keyframes settle{80%{transform:none}86%{transform:scale(1.08,.94)}94%{transform:scale(.98,1.02)}}
 .orderbtn:hover{background:var(--forest);color:var(--paper)}
 
 .hero{display:grid;grid-template-columns:1fr 1.05fr;min-height:min(40rem,82vh);background:var(--forest);color:#eef0ea}
@@ -113,5 +121,5 @@ dialog::backdrop{background:rgba(25,33,29,.55)}
  section{padding:4rem 0}
  html{scroll-padding-top:8rem}
 }
-@media(max-width:520px){form{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.boxframe{padding:5px}.orderbtn{gap:.5rem;padding-right:.7rem}.oname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lid{display:none}.orderbtn .pop{animation:none}.ribbon::before,.ribbon::after,.ribbon svg{transition:none}}
+@media(max-width:520px){form{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.boxframe{padding:5px}.order{gap:.6rem}.orderbtn{padding:.5rem .8rem}.oname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lid{display:none}#cakebox.drop,#cakebox.drop *{animation:none}.ribbon::before,.ribbon::after,.ribbon svg{transition:none}}
