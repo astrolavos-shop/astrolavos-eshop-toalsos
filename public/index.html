@@ -15,31 +15,102 @@
   <span>Προβολή ως <span class="seg"><button type="button" data-view="guest" aria-pressed="true">Επισκέπτης</button><button type="button" data-view="partner" aria-pressed="false">Συνεργάτης</button></span></span>
 </div></div>
 <header><div class="wrap">
-  <nav aria-label="Κύριο μενού"><a href="#catalog">Κατάλογος</a><a href="#workshop">Το εργαστήριο</a><a href="#partner">Συνεργασία</a></nav>
   <a class="mark" href="#top">Το Άλσος<small>ζαχαροπλαστείο, Ορεστιάδα</small></a>
+  <nav aria-label="Κύριο μενού"><a href="#workshop">Το εργαστήριο</a><a href="#catalog">Κατάλογος</a><a href="#partners">Συνεργασία</a><a href="#contact">Επικοινωνία</a></nav>
   <div class="order"><svg id="cakebox" viewBox="0 0 64 56" aria-hidden="true"></svg><button type="button" class="orderbtn" id="open"><span id="ordertext"></span></button></div>
 </div></header>
 <main id="top">
-  <div class="hero">
-    <div class="hero-text">
-      <h1>Γλυκά εργαστηρίου για τη δική σας βιτρίνα</h1>
-      <p>Χονδρική διάθεση σε καφέ, ξενοδοχεία, εστιατόρια και καταστήματα.</p>
-      <a class="btn" href="#catalog">Δείτε τον κατάλογο</a><a class="more" href="#partner">Γίνετε συνεργάτης</a>
+
+  <!-- Hero: μεγάλες λέξεις γύρω και πάνω από το κουτί -->
+  <section class="hero">
+    <h1 class="sr">Γλυκά εργαστηρίου για τη δική σας βιτρίνα</h1>
+    <div class="wrap hero-grid">
+      <p class="hw hw1" aria-hidden="true">Γλυκά</p>
+      <p class="hw hw2" aria-hidden="true">εργαστηρίου</p>
+      <div class="boxwrap"><svg id="box" viewBox="0 0 440 440" role="img" aria-label="Σχέδιο: κουτί με γλυκά σε σειρές"></svg></div>
+      <div class="hero-side">
+        <p>Χονδρική διάθεση σε καφέ, ξενοδοχεία, εστιατόρια και καταστήματα.</p>
+        <a class="arrow" href="#catalog">Δείτε τον κατάλογο</a>
+      </div>
+      <p class="hw hw3" aria-hidden="true">για τη δική σας βιτρίνα</p>
     </div>
-    <div class="boxwrap"><svg id="box" viewBox="0 0 440 440" role="img" aria-label="Σχέδιο: κουτί με γλυκά σε σειρές"></svg></div>
-  </div>
-  <section id="workshop"><div class="wrap intro">
-    <h2>Από το εργαστήριο στην πόρτα σας</h2>
-    <div><p>Εδώ θα μπει η ιστορία του Άλσους με δικά σας λόγια: από πότε λειτουργεί, τι φτιάχνεται καθημερινά και τι το ξεχωρίζει.</p></div>
+  </section>
+
+  <!-- Κάρτα που πατάει πάνω στο hero -->
+  <section class="lift" id="workshop"><div class="wrap"><div class="card">
+    <div class="card-head">
+      <div><p class="eyebrow">Το εργαστήριο</p><h2 class="caps">Από το εργαστήριο στην πόρτα σας</h2></div>
+      <p class="soft">Εδώ θα μπει η ιστορία του Άλσους με δικά σας λόγια: από πότε λειτουργεί, τι φτιάχνεται καθημερινά και τι το ξεχωρίζει.</p>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </div></div></section>
+
+  <!-- Εποχικό: κάθετη λέξη και μεγάλη εικόνα με μπρούτζινο φόντο -->
+  <section class="season"><div class="wrap season-grid">
+    <p class="vert" aria-hidden="true"><small>Εποχικά</small>Χριστούγεννα</p>
+    <div class="season-text">
+      <h2 class="display">Μελομακάρονα<br>&amp; κουραμπιέδες</h2>
+      <a class="arrow" href="#catalog" data-goto="Εποχικά">Δείτε τα εποχικά</a>
+    </div>
+    <div class="season-img"><div class="ph" id="ph-season"></div></div>
   </div></section>
-  <div class="wrap ribbon" aria-hidden="true"></div>
+
+  <!-- Για επαγγελματίες -->
+  <section class="about" id="partners"><div class="wrap about-grid">
+    <div class="about-left">
+      <p class="eyebrow">Για επαγγελματίες</p>
+      <h2 class="caps">Γλυκά για καφέ, ξενοδοχεία και καταστήματα</h2>
+      <p class="soft">Συνεργαζόμαστε με επιχειρήσεις που θέλουν γλυκά εργαστηρίου στη βιτρίνα τους. Μετά την έγκριση του λογαριασμού σας βλέπετε τιμές χονδρικής και παραγγέλνετε online.</p>
+      <div class="ph tall" id="ph-about1"><span class="tag">Ταρτάκια φρούτων</span></div>
+    </div>
+    <div class="about-right">
+      <div class="ph" id="ph-about2"></div>
+      <div class="feats two">
+        <div><h3 class="feat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.5l2.6 2.5L14 7.5"/></svg>Τιμές χονδρικής</h3><p>Τις βλέπετε μόλις εγκριθεί ο λογαριασμός σας.</p></div>
+        <div><h3 class="feat"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="7" width="14" height="10"/><path d="M2 4.5h16v2.5H2zM10 4.5V17"/></svg>Online παραγγελία</h3><p>Διαλέγετε προϊόντα, κιβώτια και ημέρα παράδοσης.</p></div>
+      </div>
+      <a class="btn outline" href="#partner">Γίνετε συνεργάτης</a>
+    </div>
+  </div></section>
+
+  <!-- Μπάντα επικοινωνίας -->
+  <section class="cta" id="contact">
+    <div class="cta-bg" id="cta-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="caps">Έχετε κάποια απορία;</h2>
+      <p>Καλέστε μας ή στείλτε μας τα στοιχεία της επιχείρησής σας.</p>
+      <a class="btn brass" href="tel:+302552027738">25520 27738</a>
+    </div>
+  </section>
+
+  <!-- Μεγάλη φράση με κολάζ -->
+  <section class="statement"><div class="wrap">
+    <div class="st-grid">
+      <div class="st-img"><div class="ph dark" id="ph-st"></div><svg class="st-round" id="st-round" viewBox="-48 -48 96 96" aria-hidden="true"></svg></div>
+      <h2 class="st-text"><span class="l1">Η βιτρίνα σας</span> <span class="l2">ΓΕΜΑΤΗ</span> <span class="l3">γλυκά</span> <span class="l4">εργαστηρίου</span></h2>
+    </div>
+    <div class="feats three">
+      <div><h3 class="feat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.5l2.6 2.5L14 7.5"/></svg>Κιβώτια 2 έως 4 κιλών</h3><p>Ποσότητες που ταιριάζουν σε βιτρίνα καφέ ή μπουφέ ξενοδοχείου.</p></div>
+      <div><h3 class="feat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.5l2.6 2.5L14 7.5"/></svg>Εσείς ορίζετε την ημέρα</h3><p>Σε κάθε παραγγελία επιλέγετε πότε θέλετε την παράδοση.</p></div>
+      <div><h3 class="feat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.5l2.6 2.5L14 7.5"/></svg>Ευέλικτη πληρωμή</h3><p>Με τραπεζική κατάθεση ή με πίστωση, κατόπιν συμφωνίας.</p></div>
+    </div>
+  </div></section>
+
+  <!-- Κυλιόμενη μπάντα -->
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+  <!-- Κατάλογος -->
   <section class="catalog" id="catalog"><div class="wrap">
-    <div class="cat-head"><h2>Κατάλογος</h2><div class="filters" id="filters" role="group" aria-label="Κατηγορίες"></div></div>
+    <div class="cat-head">
+      <div><p class="eyebrow">Ο κατάλογος</p><h2 class="caps">Διαλέξτε για τη βιτρίνα σας</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Κατηγορίες"></div>
+    </div>
     <div class="boxframe"><div class="grid" id="grid"></div></div>
   </div></section>
+
   <div class="wrap ribbon" aria-hidden="true"></div>
   <section class="partner" id="partner"><div class="wrap">
-    <div><h2>Γίνετε συνεργάτης</h2><p>Στείλτε μας τα στοιχεία της επιχείρησής σας. Μετά την έγκριση θα βλέπετε τιμές χονδρικής και θα παραγγέλνετε online.</p></div>
+    <div><p class="eyebrow">Συνεργασία</p><h2 class="caps">Γίνετε συνεργάτης</h2><p>Στείλτε μας τα στοιχεία της επιχείρησής σας. Μετά την έγκριση θα βλέπετε τιμές χονδρικής και θα παραγγέλνετε online.</p></div>
     <form id="apply">
       <label class="full">Επωνυμία επιχείρησης<input required autocomplete="organization"></label>
       <label>ΑΦΜ<input inputmode="numeric"></label>
@@ -53,9 +124,13 @@
   </div></section>
 </main>
 <footer><div class="wrap">
-  <div><strong>Το Άλσος</strong>Εργαστήριο ζαχαροπλαστικής</div>
-  <div>Εμμανουήλ Ρήγα 2<br>682 00 Ορεστιάδα</div>
-  <div><a href="tel:+302552027738">25520 27738</a></div>
+  <div class="foot-grid">
+    <div><strong>Το Άλσος</strong><p>Εργαστήριο ζαχαροπλαστικής στην Ορεστιάδα. Χονδρική διάθεση σε επιχειρήσεις.</p></div>
+    <div><h3>Κατάλογος</h3><a href="#catalog" data-goto="Εποχικά">Εποχικά</a><a href="#catalog" data-goto="Βουτήματα">Βουτήματα</a><a href="#catalog" data-goto="Σοκολάτα">Σοκολάτα</a><a href="#catalog" data-goto="Κεράσματα">Κεράσματα</a></div>
+    <div><h3>Συνεργασία</h3><a href="#partners">Για επαγγελματίες</a><a href="#partner">Αίτηση συνεργάτη</a></div>
+    <div><h3>Επικοινωνία</h3><p>Εμμανουήλ Ρήγα 2<br>682 00 Ορεστιάδα</p><a href="tel:+302552027738">25520 27738</a></div>
+  </div>
+  <div class="foot-bottom"><span>Demo για συζήτηση</span><span>© 2026 Το Άλσος</span></div>
 </div></footer>
 <dialog id="drawer" aria-labelledby="dtitle">
   <div class="dhead"><h3 id="dtitle"></h3><button type="button" class="close" id="close">Κλείσιμο</button></div>

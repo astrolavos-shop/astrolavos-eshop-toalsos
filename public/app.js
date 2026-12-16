@@ -36,6 +36,31 @@ document.getElementById('box').innerHTML=svg;
 document.getElementById('lid').addEventListener('animationend',e=>e.currentTarget.remove());
 
 const $=id=>document.getElementById(id);
+
+// Σχέδια στις θέσεις των φωτογραφιών. items: [σχέδιο, x, y, κλίμακα, περιστροφή]
+const scene=(vb,bg,items,extra='')=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-2000" y="-2000" width="5000" height="5000" fill="${bg}"/>${extra}${items.map(([a,x,y,s=1,r=0])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${arts[a]}</g>`).join('')}</svg>`;
+const phl='<span class="phl">θέση φωτογραφίας</span>';
+const put=(id,svg)=>$(id).insertAdjacentHTML('afterbegin',svg+phl);
+$('thumbs').innerHTML=['mel','tru','tar'].map(id=>{const p=products.find(x=>x.id===id);
+ return `<figure><div class="ph">${scene('-64 -48 128 96','#e3e7df',[[p.art,-30,10,.55,-8],[p.art,0,-9,.55,5],[p.art,30,10,.55,12]])}${phl}</div><figcaption>${p.name}</figcaption></figure>`;}).join('');
+put('ph-season',scene('0 0 640 360','#e3e7df',
+ [['melo',165,130,1.1,-12],['melo',255,115,1.1,8],['melo',305,190,1.1,-4],['melo',225,245,1.1,15],['melo',135,215,1.1,4],['melo',225,180,1.1,-20],
+  ['kourab',460,120,.95],['kourab',535,160,.95],['kourab',475,200,.95],['almond',575,300,.45,30],['almond',90,320,.45,-20],['almond',395,310,.4,60]],
+ '<circle cx="225" cy="180" r="150" fill="#f7f7f3" stroke="#cfd4cb" stroke-width="2"/><circle cx="225" cy="180" r="128" fill="none" stroke="#cfd4cb"/><circle cx="500" cy="160" r="88" fill="#f7f7f3" stroke="#cfd4cb" stroke-width="2"/>'));
+put('ph-about1',scene('0 0 400 300','#1f2e27',[['tart',150,120,1.15,-10],['tart',250,120,1.15,12],['tart',200,195,1.15,0]],
+ '<circle cx="200" cy="150" r="125" fill="#2b3f35" stroke="#8a6c39" stroke-opacity=".6"/><g fill="#8c2f3b"><circle cx="70" cy="60" r="7"/><circle cx="335" cy="250" r="7"/><circle cx="350" cy="62" r="6"/></g><circle cx="60" cy="240" r="7" fill="#44507a"/>'));
+put('ph-about2',scene('0 0 400 320','#e3e7df',[['truffle',110,115,.9],['truffle',200,105,.9],['truffle',290,115,.9],['square',125,215,.85,-6],['square',210,215,.85,4],['square',295,210,.85,-3]],
+ '<rect x="50" y="45" width="300" height="230" rx="10" fill="#f7f7f3" stroke="#cfd4cb" stroke-width="2"/>'));
+let rack='';for(let x=30;x<360;x+=22)rack+=`<path d="M${x} 20V400" stroke="#5b655f" stroke-width="2"/>`;
+put('ph-st',scene('0 0 360 420','#19211d',[['twist',110,120,1.1,10],['ring',230,110,1.1],['twist',250,250,1.1,-20],['ring',120,280,1.1],['twist',190,360,1,30]],
+ rack+'<path d="M20 20H340V400H20Z" fill="none" stroke="#5b655f" stroke-width="3"/>'));
+$('st-round').innerHTML=`<circle r="46" fill="#f7f7f3"/><circle r="40" fill="none" stroke="#cfd4cb"/><g transform="scale(1.05)">${arts.melo}</g>`;
+let crowd=[];for(let i=0;i<24;i++){const k=Object.keys(arts);crowd.push([k[i%k.length],60+(i%8)*150+(i%2)*40,70+Math.floor(i/8)*130+(i%3)*12,1.3,i*23]);}
+$('cta-bg').innerHTML=scene('0 0 1200 400','#1f2e27',crowd);
+const words=['Μελομακάρονα','Κουραμπιέδες','Κουλουράκια','Τρουφάκια','Αμυγδαλωτά','Ταρτάκια φρούτων','Βουτήματα'],icons=['melo','kourab','twist','truffle','almond','tart','ring'];
+const once=words.map((w,i)=>`<span>${w}</span><svg viewBox="-48 -48 96 96"><circle r="44" fill="#f7f7f3" opacity=".2"/><g transform="scale(.8)">${arts[icons[i]]}</g></svg>`).join('');
+$('marquee').innerHTML=once+once;
+
 const eur=n=>n.toLocaleString('el-GR',{style:'currency',currency:'EUR'});
 let view='guest',filter='Όλα';
 const cart={},pick={};
@@ -78,6 +103,7 @@ function renderCart(){
  $('send').textContent=partner()?'Αποστολή παραγγελίας':'Αποστολή αιτήματος';
 }
 document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-goto]');if(g){filter=g.dataset.goto;renderFilters();renderGrid();}
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(d.view){view=d.view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===t));renderGrid();renderCart();}
