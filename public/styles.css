@@ -1,4 +1,4 @@
-:root{--paper:#f7f7f3;--mist:#e3e7df;--forest:#1f2e27;--cocoa:#4a342a;--brass:#8a6c39;--ink:#19211d;--soft:#5b655f;--line:#cfd4cb;--brass-line:rgba(138,108,57,.5);
+:root{--paper:#f7f7f3;--mist:#e3e7df;--forest:#1f2e27;--cocoa:#4a342a;--brass:#7a5e30;--ink:#19211d;--soft:#5b655f;--line:#cfd4cb;--brass-line:rgba(138,108,57,.5);
 --display:'Didot','GFS Didot',Didot,serif;--body:'Manrope',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -8,6 +8,11 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 .wrap{width:min(1180px,100% - 3rem);margin-inline:auto}
+header,.hero,.cta,.demo{--focus:#e6cf9c}
+:focus-visible{outline-color:var(--focus,var(--brass))}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:20;background:var(--paper);color:var(--ink);padding:.6rem 1rem;border:2px solid var(--brass)}
+.skip:focus{top:1rem}
+main:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Τυπογραφία: μικρή ετικέτα, κεφαλαίοι τίτλοι σε Manrope, μεγάλοι τίτλοι σε Didot */
@@ -51,6 +56,9 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .orderbtn:hover{background:#eef0ea;color:var(--forest)}
 
 /* Κουτί ζαχαροπλαστείου: ανοίγει, μπαίνει πάστα, κλείνει */
+.boxwrap{position:relative;display:block}
+.count{position:absolute;top:-.35rem;right:-.6rem;min-width:1.4rem;height:1.4rem;padding:0 .3rem;border-radius:99px;background:#93c572;color:#14211a;border:2px solid #1f2e27;font:500 .75rem/1.15rem var(--body);text-align:center;pointer-events:none}
+.count[hidden]{display:none}
 #cakebox{width:3.2rem;height:auto;display:block;overflow:visible;cursor:pointer}
 #cakebox .lid{transform-box:view-box;transform-origin:4px 25px}
 #cakebox .pastry{opacity:0}
@@ -261,3 +269,64 @@ dialog::backdrop{background:rgba(25,33,29,.55)}
  html{scroll-behavior:auto}.float,.contact,.tart{animation:none}#cakebox.drop,#cakebox.drop *{animation:none}
  .ribbon::before,.ribbon::after,.ribbon svg{transition:none}.track{animation:none}
 }
+
+/* Cookies */
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.foot-links button{background:none;border:0;cursor:pointer;text-decoration:underline;color:inherit}
+.consent{position:fixed;z-index:8;left:0;right:0;bottom:0;background:var(--forest,#1f2e27);color:#eef0ea;border-top:1px solid #b39460;padding:1rem 0;max-height:70%;overflow:auto;--focus:#e6cf9c}
+.consent[hidden],.a11y[hidden]{display:none}
+.consent .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem 3rem;flex-wrap:wrap}
+.consent p{flex:1 1 22rem;font-size:.92rem;font-weight:400}
+.consent .more{background:none;border:0;cursor:pointer;text-decoration:underline;color:inherit}
+.consent-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.consent-actions button{background:#f7f7f3;color:#1f2e27;border:0;border-radius:8px;padding:.7rem 1.3rem;cursor:pointer;font-weight:500}
+.consent-actions button:hover{background:#e3e7df}
+body{padding-bottom:var(--bar,0px)}
+dialog.modal{margin:auto;height:fit-content;max-height:calc(100% - 2rem);width:min(34rem,100% - 2rem)}
+.modal h2{font:400 1.4rem var(--display)}
+.modal p,.modal ul{margin-bottom:1rem;font-size:.92rem}
+.modal ul{padding-left:1.2rem}
+.check{display:flex;gap:.8rem;align-items:start;margin-bottom:1.2rem;font-weight:300}
+.check input{width:1.2rem;height:1.2rem;flex:none;margin-top:.2rem}
+.check strong{display:block;font-weight:500}
+
+/* Προσβασιμότητα */
+.a11ybtn{position:fixed;z-index:9;left:1rem;bottom:calc(var(--bar,0px) + 1rem);width:3.2rem;height:3.2rem;border-radius:50%;background:#93c572;color:#14211a;border:2px solid #fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(25,33,29,.4)}
+.a11ybtn svg{width:1.8rem;height:1.8rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.a11y{position:fixed;z-index:10;left:1rem;bottom:1rem;width:min(27rem,100% - 2rem);max-height:calc(100% - 2rem);overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1rem;box-shadow:0 20px 50px -20px rgba(25,33,29,.6)}
+.a11y-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.a11y h2{font:500 1.15rem var(--body)}
+.a11y-head button{background:none;border:0;cursor:pointer;font-size:1.8rem;line-height:1;padding:0 .3rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.tiles button{display:block;text-align:left;background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:.8rem;min-height:4.2rem;cursor:pointer;font-weight:500;font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
+.tiles small{display:block;font-weight:400;color:var(--soft)}
+.tiles button[aria-pressed=true]{background:#93c572;border-color:#4f7a35;color:#14211a}
+.reset{width:100%;margin-top:.8rem;background:none;border:1px solid var(--ink);border-radius:10px;padding:.8rem;cursor:pointer;font-weight:500}
+
+html.contrast{--paper:#fff;--mist:#f0f0f0;--forest:#000;--cocoa:#24150e;--brass:#5c4314;--ink:#000;--soft:#222;--line:#444;--brass-line:#5c4314}
+.contrast :is(.hero-side,.mark small,.cta p){color:#fff}
+.contrast .hero::before,.contrast .glow,.contrast .cta-bg{display:none}
+.contrast header{background:#000}
+
+html.dark{color-scheme:dark;--paper:#121815;--mist:#1d2621;--cocoa:#dcc0a6;--brass:#c4a36c;--ink:#eef0ea;--soft:#b4beb6;--line:#3a463f;--brass-line:rgba(196,163,108,.45)}
+.dark :is(.display,.st-text,.btn.outline,footer strong,.done,.season-text .arrow){color:var(--ink)}
+.dark .btn:not(.outline){background:var(--brass);border-color:var(--brass);color:var(--paper)}
+.dark .btn.outline:hover{color:#fff}
+.dark .demo{background:#090d0b}
+.dark .seg button[aria-pressed=true]{color:#19211d}
+.dark .ph .phl{background:rgba(18,24,21,.85)}
+
+html.gray{filter:grayscale(1)}
+.links a,.links .filters button{text-decoration:underline!important;text-underline-offset:4px}
+html.readable{--body:Verdana,Tahoma,sans-serif;--display:Verdana,Tahoma,sans-serif}
+.readable body{font-weight:400}
+.readable .hw{font-size:clamp(2rem,4.6vw,4.2rem)}
+.spacing :is(body,p,li,label,a,span,button){line-height:2!important;letter-spacing:.04em;word-spacing:.12em}
+.cursor,.cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M4 2v36l10-9 7 16 8-4-7-15h14z' fill='black' stroke='white' stroke-width='3'/%3E%3C/svg%3E") 4 2,auto!important}
+html.still{scroll-behavior:auto}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+.still .hero{--mx:0!important;--my:0!important}
+.track:hover{animation-play-state:paused}
+
+/* Στενά κινητά: ο μεγάλος τίτλος των εποχικών να μην πλαταίνει τη σελίδα */
+@media(max-width:520px){.season-grid{grid-template-columns:minmax(0,1fr)}.display{font-size:clamp(1.6rem,8.5vw,2.2rem)}.vert{font-size:min(2.6rem,10.5vw)}}

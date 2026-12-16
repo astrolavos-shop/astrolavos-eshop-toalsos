@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#top">Μετάβαση στο περιεχόμενο</a>
 <div class="demo"><div class="wrap">
   <span>Demo για συζήτηση. Προϊόντα και τιμές είναι ενδεικτικά, τίποτα δεν αποστέλλεται.</span>
   <span>Προβολή ως <span class="seg"><button type="button" data-view="guest" aria-pressed="true">Επισκέπτης</button><button type="button" data-view="partner" aria-pressed="false">Συνεργάτης</button></span></span>
@@ -17,9 +18,9 @@
 <header><div class="wrap">
   <a class="mark" href="#top">Το Άλσος<small>ζαχαροπλαστείο, Ορεστιάδα</small></a>
   <nav aria-label="Κύριο μενού"><a href="#workshop">Το εργαστήριο</a><a href="#catalog">Κατάλογος</a><a href="#partners">Συνεργασία</a><a href="#contact">Επικοινωνία</a></nav>
-  <div class="order"><svg id="cakebox" viewBox="0 0 64 56" aria-hidden="true"></svg><button type="button" class="orderbtn" id="open"><span id="ordertext"></span></button></div>
+  <div class="order"><span class="boxwrap"><svg id="cakebox" viewBox="0 0 64 56" aria-hidden="true"></svg><span class="count" id="count" aria-hidden="true" hidden></span></span><button type="button" class="orderbtn" id="open"><span id="ordertext"></span></button></div>
 </div></header>
-<main id="top">
+<main id="top" tabindex="-1">
 
   <!-- Hero: μεγάλες λέξεις γύρω και πάνω από το κουτί -->
   <section class="hero">
@@ -119,11 +120,12 @@
   <section class="partner" id="partner"><div class="wrap">
     <div><p class="eyebrow">Συνεργασία</p><h2 class="caps">Γίνετε συνεργάτης</h2><p>Στείλτε μας τα στοιχεία της επιχείρησής σας. Μετά την έγκριση θα βλέπετε τιμές χονδρικής και θα παραγγέλνετε online.</p></div>
     <form id="apply">
-      <label class="full">Επωνυμία επιχείρησης<input required autocomplete="organization"></label>
+      <p class="full note">Τα πεδία με * είναι υποχρεωτικά.</p>
+      <label class="full">Επωνυμία επιχείρησης *<input required autocomplete="organization"></label>
       <label>ΑΦΜ<input inputmode="numeric"></label>
       <label>Είδος επιχείρησης<select><option>Καφέ</option><option>Ξενοδοχείο</option><option>Εστιατόριο</option><option>Κατάστημα τροφίμων</option><option>Διανομέας</option></select></label>
       <label>Τηλέφωνο<input type="tel" autocomplete="tel"></label>
-      <label>Email<input type="email" required autocomplete="email"></label>
+      <label>Email *<input type="email" required autocomplete="email"></label>
       <label class="full">Τι σας ενδιαφέρει<textarea rows="3"></textarea></label>
       <div class="full"><button class="btn">Αποστολή αίτησης</button></div>
       <p class="full done" id="applied" role="status"></p>
@@ -137,19 +139,70 @@
     <div><h3>Συνεργασία</h3><a href="#partners">Για επαγγελματίες</a><a href="#partner">Αίτηση συνεργάτη</a></div>
     <div><h3>Επικοινωνία</h3><p>Εμμανουήλ Ρήγα 2<br>682 00 Ορεστιάδα</p><a href="tel:+302552027738">25520 27738</a></div>
   </div>
-  <div class="foot-bottom"><span>Demo για συζήτηση</span><span>© 2026 Το Άλσος</span></div>
+  <div class="foot-bottom"><span>Demo για συζήτηση</span><span class="foot-links"><button type="button" data-open="cookies">Cookies</button><button type="button" data-open="statement">Δήλωση προσβασιμότητας</button></span><span>© 2026 Το Άλσος</span></div>
 </div></footer>
 <dialog id="drawer" aria-labelledby="dtitle">
   <div class="dhead"><h3 id="dtitle"></h3><button type="button" class="close" id="close">Κλείσιμο</button></div>
   <div id="lines"></div>
   <form id="checkout">
-    <label>Επιθυμητή ημέρα παράδοσης<input type="date" required></label>
+    <label>Επιθυμητή ημέρα παράδοσης *<input type="date" required></label>
     <label id="paylabel">Τρόπος πληρωμής<select><option>Τραπεζική κατάθεση</option><option>Πίστωση, κατόπιν συμφωνίας</option><option>Κάρτα (αν ενεργοποιηθεί)</option></select></label>
     <label>Σχόλια<textarea rows="2"></textarea></label>
     <button class="btn" id="send"></button>
     <p class="done" id="sent" role="status"></p>
   </form>
 </dialog>
+<p class="sr" id="announce" role="status"></p>
+
+<!-- Συγκατάθεση cookies -->
+<section class="consent" id="consent" aria-label="Cookies" hidden>
+  <div class="wrap">
+    <p>Χρησιμοποιούμε μόνο τα απαραίτητα cookies. Τα προαιρετικά (π.χ. στατιστικά) ενεργοποιούνται μόνο αν τα αποδεχθείτε. <button type="button" class="more" data-open="cookies">Περισσότερα</button></p>
+    <div class="consent-actions">
+      <button type="button" data-consent="all">Αποδοχή όλων</button>
+      <button type="button" data-consent="necessary">Απόρριψη όλων</button>
+      <button type="button" data-open="cookies">Προτιμήσεις</button>
+    </div>
+  </div>
+</section>
+
+<dialog class="modal" id="cookies" aria-labelledby="cktitle">
+  <div class="dhead"><h2 id="cktitle">Προτιμήσεις cookies</h2><button type="button" class="close" data-close>Κλείσιμο</button></div>
+  <label class="check"><input type="checkbox" checked disabled><span><strong>Απαραίτητα (πάντα ενεργά)</strong>Το cookie <code>alsos_consent</code> θυμάται την επιλογή σας για 6 μήνες. Οι ρυθμίσεις προσβασιμότητας μένουν στον browser σας.</span></label>
+  <label class="check"><input type="checkbox" id="stats"><span><strong>Στατιστικά</strong>Μέτρηση επισκεψιμότητας. Στο demo δεν έχει συνδεθεί κανένα εργαλείο.</span></label>
+  <button type="button" class="btn" data-consent="custom">Αποθήκευση</button>
+</dialog>
+
+<dialog class="modal" id="statement" aria-labelledby="sttitle">
+  <div class="dhead"><h2 id="sttitle">Δήλωση προσβασιμότητας</h2><button type="button" class="close" data-close>Κλείσιμο</button></div>
+  <p>Στόχος μας είναι η σελίδα να ακολουθεί τις οδηγίες WCAG 2.1, επίπεδο AA. Δεν έχει γίνει ακόμη ανεξάρτητος έλεγχος.</p>
+  <ul>
+    <li>Πλοήγηση με πληκτρολόγιο και σύνδεσμος μετάβασης στο περιεχόμενο.</li>
+    <li>Περιγραφές για αναγνώστες οθόνης στα κουμπιά και ανακοίνωση των αλλαγών στην παραγγελία.</li>
+    <li>Από το κουμπί «Προσβασιμότητα»: μέγεθος γραμμάτων, σκούρο θέμα, υψηλή αντίθεση, αποχρώσεις του γκρι, υπογράμμιση συνδέσμων, ευανάγνωστη γραμματοσειρά, αυξημένο διάστιχο, μεγάλος δείκτης και διακοπή κινήσεων.</li>
+  </ul>
+  <p>Αν κάτι σας δυσκολεύει, καλέστε μας στο <a href="tel:+302552027738">25520 27738</a>.</p>
+</dialog>
+
+<button type="button" class="a11ybtn" id="a11ybtn" aria-expanded="false" aria-controls="a11y">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-4 6m4-6l4 6"/></svg><span class="sr">Προσβασιμότητα</span>
+</button>
+<div class="a11y" id="a11y" role="group" aria-labelledby="atitle" hidden>
+  <div class="a11y-head"><h2 id="atitle">Προσβασιμότητα</h2><button type="button" id="a11yclose" aria-label="Κλείσιμο">&times;</button></div>
+  <div class="tiles">
+    <button type="button" data-size>Μέγεθος γραμμάτων<small id="sizeval">100%</small></button>
+    <button type="button" data-pref="dark">Σκούρο θέμα</button>
+    <button type="button" data-pref="contrast">Υψηλή αντίθεση</button>
+    <button type="button" data-pref="gray">Αποχρώσεις του γκρι</button>
+    <button type="button" data-pref="links">Υπογράμμιση συνδέσμων</button>
+    <button type="button" data-pref="readable">Ευανάγνωστη γραμματοσειρά</button>
+    <button type="button" data-pref="spacing">Αυξημένο διάστιχο</button>
+    <button type="button" data-pref="cursor">Μεγάλος δείκτης</button>
+    <button type="button" data-pref="still">Διακοπή κινήσεων</button>
+  </div>
+  <button type="button" class="reset" data-reset>Επαναφορά</button>
+</div>
+<script src="access.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

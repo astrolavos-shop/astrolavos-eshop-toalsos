@@ -24,9 +24,10 @@ const arts={
 (()=>{const hero=document.querySelector('.hero');
  if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  let tx=0,ty=0,x=0,y=0,raf=0;
+ const still=()=>document.documentElement.classList.contains('still');
  const step=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;hero.style.setProperty('--mx',x.toFixed(3));hero.style.setProperty('--my',y.toFixed(3));
   raf=Math.abs(tx-x)+Math.abs(ty-y)>.001?requestAnimationFrame(step):0;};
- const go=()=>{if(!raf)raf=requestAnimationFrame(step);};
+ const go=()=>{if(!raf&&!still())raf=requestAnimationFrame(step);};
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;go();});
  hero.addEventListener('pointerleave',()=>{tx=0;ty=0;go();});
 })();
@@ -61,6 +62,7 @@ const eur=n=>n.toLocaleString('el-GR',{style:'currency',currency:'EUR'});
 let view='guest',filter='Όλα';
 const cart={},pick={};
 const partner=()=>view==='partner';
+const announce=m=>{$('announce').textContent=m;};
 
 function renderFilters(){
  $('filters').innerHTML=['Όλα',...new Set(products.map(p=>p.cat))].map(c=>`<button type="button" aria-pressed="${c===filter}" data-cat="${c}">${c}</button>`).join('');
@@ -86,8 +88,9 @@ function fillGrid(){
 }
 function renderCart(){
  const ids=Object.keys(cart),count=ids.reduce((s,i)=>s+cart[i],0);
- const name=partner()?'Παραγγελία':'Αίτημα προσφοράς';
- $('ordertext').innerHTML=`<span class="oname">${name} </span>(${count})`;
+ const name='Καλάθι αγορών';
+ $('ordertext').innerHTML=`Καλάθι<span class="oname"> αγορών</span><span class="sr">, ${count===1?'1 κιβώτιο':count+' κιβώτια'}</span>`;
+ $('count').textContent=count;$('count').hidden=!count;
  $('dtitle').textContent=name;
  let total=0;
  $('lines').innerHTML=ids.length?ids.map(i=>{const p=products.find(x=>x.id===i),v=p.price*p.box*cart[i];total+=v;
@@ -103,10 +106,10 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(d.view){view=d.view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===t));renderGrid();renderCart();}
- if(d.cat){filter=d.cat;renderFilters();renderGrid();}
+ if(d.cat){filter=d.cat;renderFilters();renderGrid();$('filters').querySelector('[aria-pressed=true]').focus();}
  if(d.step){pick[d.id]=Math.max(1,(pick[d.id]||1)+Number(d.step));t.parentNode.querySelector('output').textContent=pick[d.id];}
- if(d.add){cart[d.add]=(cart[d.add]||0)+(pick[d.add]||1);$('sent').textContent='';renderCart();dropPastry();t.textContent='Προστέθηκε';setTimeout(()=>t.textContent='Προσθήκη',1200);}
- if(d.remove){delete cart[d.remove];renderCart();}
+ if(d.add){cart[d.add]=(cart[d.add]||0)+(pick[d.add]||1);$('sent').textContent='';renderCart();dropPastry();announce(`Προστέθηκε: ${products.find(p=>p.id===d.add).name}`);t.textContent='Προστέθηκε';setTimeout(()=>t.textContent='Προσθήκη',1200);}
+ if(d.remove){const n=products.find(p=>p.id===d.remove).name;delete cart[d.remove];renderCart();$('close').focus();announce(`Αφαιρέθηκε: ${n}`);}
 });
 $('open').onclick=$('cakebox').onclick=()=>$('drawer').showModal();
 // Κουτί ζαχαροπλαστείου δίπλα στο κουμπί. Σειρά: καπάκι, πάστα, πρόσοψη, ώστε η πάστα να φαίνεται πάνω από το ανοιχτό καπάκι και να χάνεται μέσα στο κουτί
