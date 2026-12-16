@@ -20,20 +20,16 @@ const arts={
  almond:`<path d="M0 -36C30 -18 34 30 0 33C-34 30 -30 -18 0 -36Z" fill="#e6d3ad"/><ellipse rx="7" ry="13" fill="#a8743f"/>`,
  tart:`<circle r="37" fill="#c08a45"/><circle r="28" fill="#f0dfae"/><circle cx="-9" cy="-6" r="10" fill="#8c2f3b"/><circle cx="11" cy="0" r="9" fill="#44507a"/><circle cx="-3" cy="12" r="9" fill="#8c2f3b"/>`
 };
-// Το κουτί της αρχικής: 16 θήκες, μία γεύση ανά σειρά
-const rows=['truffle','kourab','square','almond'];
-let svg='<rect x="6" y="6" width="428" height="428" fill="#22332b" stroke="#b39460" stroke-width="2"/><rect x="18" y="18" width="404" height="404" fill="none" stroke="#b39460" stroke-opacity=".45"/>';
-rows.forEach((a,r)=>{for(let c=0;c<4;c++){const x=70+c*100,y=70+r*100;
- svg+=`<rect x="${x-46}" y="${y-46}" width="92" height="92" fill="#e9e6da"/><g transform="translate(${x} ${y}) rotate(${(c%2?6:-6)})">${arts[a]}</g>`;}});
-// Καπάκι με κορδέλα: σηκώνεται μία φορά στο φόρτωμα (κρυμμένο με μειωμένη κίνηση, βλ. styles.css)
-svg+=`<g id="lid"><rect x="2" y="2" width="436" height="436" fill="#22332b" stroke="#b39460" stroke-width="2"/><rect x="16" y="16" width="408" height="408" fill="none" stroke="#b39460" stroke-opacity=".45"/>
- <rect x="205" y="2" width="30" height="436" fill="#b39460"/><rect x="2" y="205" width="436" height="30" fill="#b39460"/>
- <path d="M209 2V438M231 2V438M2 209H438M2 231H438" stroke="#8a6c39" stroke-opacity=".6"/>
- <g fill="#c4a36c" stroke="#8a6c39" stroke-width="1.5"><path d="M212 226L188 284L202 278L209 292L224 231Z"/><path d="M228 226L252 284L238 278L231 292L216 231Z"/>
- <path d="M220 220C184 172 136 190 162 222C176 238 204 230 220 220Z"/><path d="M220 220C256 172 304 190 278 222C264 238 236 230 220 220Z"/>
- <rect x="208" y="208" width="24" height="24" rx="5" fill="#b39460"/></g></g>`;
-document.getElementById('box').innerHTML=svg;
-document.getElementById('lid').addEventListener('animationend',e=>e.currentTarget.remove());
+// Hero: η τάρτα γέρνει προς το ποντίκι και οι λέξεις μετακινούνται σε διαφορετικό βάθος
+(()=>{const hero=document.querySelector('.hero');
+ if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ let tx=0,ty=0,x=0,y=0,raf=0;
+ const step=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;hero.style.setProperty('--mx',x.toFixed(3));hero.style.setProperty('--my',y.toFixed(3));
+  raf=Math.abs(tx-x)+Math.abs(ty-y)>.001?requestAnimationFrame(step):0;};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(step);};
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;go();});
+ hero.addEventListener('pointerleave',()=>{tx=0;ty=0;go();});
+})();
 
 const $=id=>document.getElementById(id);
 
