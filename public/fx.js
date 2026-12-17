@@ -5,7 +5,6 @@ const calm=()=>root.classList.contains('still')||reduce.matches;
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const clamp=n=>Math.max(0,Math.min(1,n));
 const fine=matchMedia('(pointer:fine)').matches;
-const wide=matchMedia('(min-width:821px)');
 
 // 2. Τίτλοι που ανεβαίνουν λέξη λέξη
 if('IntersectionObserver' in window&&!calm()){
@@ -30,24 +29,10 @@ const vert=q('.vert');
 const word=[...vert.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
 const fill=document.createElement('span');fill.className='fill';fill.textContent=word.textContent.trim();word.replaceWith(fill);
 
-// 1, 6, 7. Ό,τι ακολουθεί την κύλιση
-const hero=q('.hero'),grid=q('.hero-grid'),stage=q('.stage'),card=q('.card'),words=all('.hw,.hero-side');
+// 6, 7. Ό,τι ακολουθεί την κύλιση
 const depth=[['.thumbs .ph>img',26],['.ph.tall>img',34],['#ph-about2>svg',30],['#ph-st>svg',34],['.cta-bg svg',90],['.st-round',-70],['.collage::before',0]]
  .flatMap(([s,d])=>all(s.replace('::before','')).map(el=>[el,d]));
-function travel(){
- if(calm()){stage.style.translate=stage.style.scale=stage.style.rotate='';stage.classList.remove('flying');words.forEach(w=>w.style.opacity='');return;}
- const big=wide.matches;
- const centre=hero.offsetTop+grid.offsetTop+stage.offsetTop+stage.offsetHeight/2;
- const cardTop=card.getBoundingClientRect().top+scrollY;
- const p=clamp(scrollY/Math.max(1,cardTop-innerHeight*.28)),e=p*p*(3-2*p);
- stage.style.rotate=(e*360).toFixed(1)+'deg';
- stage.style.translate=big?`0 ${((cardTop-centre)*e).toFixed(1)}px`:'';
- stage.style.scale=big?(1-.73*e).toFixed(3):'';
- stage.classList.toggle('flying',big&&p>.2);
- words.forEach(w=>w.style.opacity=big?(1-clamp((p-.15)*1.6)*.85).toFixed(2):'');
-}
 function scrolled(){
- travel();
  const off=calm();
  const v=vert.getBoundingClientRect();
  if(off)fill.style.removeProperty('--fill');

@@ -136,17 +136,6 @@ else ribbons.forEach(r=>r.classList.add('on'));
  });
 })();
 
-// Ωράριο: Δευτέρα έως Κυριακή. ['08:00','21:00'] για ανοιχτά, [] για κλειστά, null όσο δεν έχει δοθεί
-const HOURS=Array(7).fill(['09:00','22:00']);
-(()=>{const days=['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή'];
- // ημέρα και ώρα Ελλάδας, όπου κι αν βρίσκεται ο επισκέπτης
- const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Athens'})),today=(now.getDay()+6)%7;
- $('hours').innerHTML=days.map((d,i)=>{const h=HOURS[i],text=!h?'θα συμπληρωθεί':h.length?h.join(' – '):'Κλειστά';
-  return `<div${i===today?' class="today"':''}><dt>${d}</dt><dd>${text}</dd></div>`;}).join('');
- const h=HOURS[today];if(!h)return;
- const time=now.toTimeString().slice(0,5),open=h.length&&time>=h[0]&&time<h[1];
- $('opennow').textContent=open?'Ανοιχτά τώρα':'Κλειστά τώρα';$('opennow').classList.toggle('open',!!open);$('opennow').hidden=false;
-})();
 // Ο χάρτης φορτώνει μόνο όταν το ζητήσει ο επισκέπτης
 $('showmap').onclick=()=>{const f=document.createElement('iframe');
  f.title='Χάρτης: Εμμανουήλ Ρήγα 2, Ορεστιάδα';f.referrerPolicy='no-referrer-when-downgrade';

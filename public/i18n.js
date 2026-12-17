@@ -70,8 +70,6 @@ const EN={
 'Υπογράμμιση συνδέσμων':'Underline links','Ευανάγνωστη γραμματοσειρά':'Readable font','Μεγαλύτερο διάστιχο':'Wider line spacing',
 'Μεγάλος δείκτης':'Large cursor',
 'Το κατάστημα':'The shop','Εμμανουήλ Ρήγα 2, 682 00 Ορεστιάδα, απέναντι από το Άλσος Αδριανουπόλεως.':'2 Emmanouil Riga St., 682 00 Orestiada, opposite the Adrianoupoleos Grove.',
-'Ωράριο λειτουργίας':'Opening hours','Δευτέρα':'Monday','Τρίτη':'Tuesday','Τετάρτη':'Wednesday','Πέμπτη':'Thursday','Παρασκευή':'Friday','Σάββατο':'Saturday','Κυριακή':'Sunday',
-'θα συμπληρωθεί':'to be added','Κλειστά':'Closed','Ανοιχτά τώρα':'Open now','Κλειστά τώρα':'Closed now',
 'Οδηγίες διαδρομής':'Get directions','Εμφάνιση χάρτη':'Show map','Ο χάρτης φορτώνει από την Google, που μπορεί να αποθηκεύσει cookies.':'The map is loaded from Google, which may store cookies.',
 'Χάρτης: Εμμανουήλ Ρήγα 2, Ορεστιάδα':'Map: 2 Emmanouil Riga St., Orestiada','Διακοπή κινήσεων':'Stop animations','Επαναφορά':'Reset'
 };

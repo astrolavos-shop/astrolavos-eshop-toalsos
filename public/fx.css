@@ -1,10 +1,5 @@
 /* Έντονες κινήσεις (συνοδεύει το fx.js). Για να αφαιρεθούν, βγάλτε τα δύο αρχεία από το index.html */
 
-/* 1. Η τάρτα ταξιδεύει ως την κάρτα */
-.hero{overflow:visible;overflow-x:clip}
-.stage.flying{z-index:4;pointer-events:none}
-@media(min-width:821px){.card{padding-top:6rem}}
-
 /* 2. Τίτλοι λέξη λέξη */
 .w{display:inline-block;transition:opacity .6s ease,translate .7s cubic-bezier(.2,1.4,.4,1),rotate .7s cubic-bezier(.2,1.4,.4,1)}
 .words:not(.on) .w{opacity:0;translate:0 1.1em;rotate:8deg}
