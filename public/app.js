@@ -38,24 +38,16 @@ const $=id=>document.getElementById(id);
 const scene=(vb,bg,items,extra='')=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-2000" y="-2000" width="5000" height="5000" fill="${bg}"/>${extra}${items.map(([a,x,y,s=1,r=0])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${arts[a]}</g>`).join('')}</svg>`;
 const phl='<span class="phl">θέση φωτογραφίας</span>';
 const put=(id,svg)=>$(id).insertAdjacentHTML('afterbegin',svg+phl);
-$('thumbs').innerHTML=['mel','tru','tar'].map(id=>{const p=products.find(x=>x.id===id);
- return `<figure><div class="ph">${scene('-64 -48 128 96','#e3e7df',[[p.art,-30,10,.55,-8],[p.art,0,-9,.55,5],[p.art,30,10,.55,12]])}${phl}</div><figcaption>${p.name}</figcaption></figure>`;}).join('');
-put('ph-season',scene('0 0 640 360','#e3e7df',
- [['melo',165,130,1.1,-12],['melo',255,115,1.1,8],['melo',305,190,1.1,-4],['melo',225,245,1.1,15],['melo',135,215,1.1,4],['melo',225,180,1.1,-20],
-  ['kourab',460,120,.95],['kourab',535,160,.95],['kourab',475,200,.95],['almond',575,300,.45,30],['almond',90,320,.45,-20],['almond',395,310,.4,60]],
- '<circle cx="225" cy="180" r="150" fill="#f7f7f3" stroke="#cfd4cb" stroke-width="2"/><circle cx="225" cy="180" r="128" fill="none" stroke="#cfd4cb"/><circle cx="500" cy="160" r="88" fill="#f7f7f3" stroke="#cfd4cb" stroke-width="2"/>'));
-put('ph-about1',scene('0 0 400 300','#1f2e27',[['tart',150,120,1.15,-10],['tart',250,120,1.15,12],['tart',200,195,1.15,0]],
- '<circle cx="200" cy="150" r="125" fill="#2b3f35" stroke="#8a6c39" stroke-opacity=".6"/><g fill="#8c2f3b"><circle cx="70" cy="60" r="7"/><circle cx="335" cy="250" r="7"/><circle cx="350" cy="62" r="6"/></g><circle cx="60" cy="240" r="7" fill="#44507a"/>'));
 put('ph-about2',scene('0 0 400 320','#e3e7df',[['truffle',110,115,.9],['truffle',200,105,.9],['truffle',290,115,.9],['square',125,215,.85,-6],['square',210,215,.85,4],['square',295,210,.85,-3]],
- '<rect x="50" y="45" width="300" height="230" rx="10" fill="#f7f7f3" stroke="#cfd4cb" stroke-width="2"/>'));
+ '<rect x="50" y="45" width="300" height="230" rx="10" fill="#faf0dc" stroke="#cfd4cb" stroke-width="2"/>'));
 let rack='';for(let x=30;x<360;x+=22)rack+=`<path d="M${x} 20V400" stroke="#5b655f" stroke-width="2"/>`;
 put('ph-st',scene('0 0 360 420','#19211d',[['twist',110,120,1.1,10],['ring',230,110,1.1],['twist',250,250,1.1,-20],['ring',120,280,1.1],['twist',190,360,1,30]],
  rack+'<path d="M20 20H340V400H20Z" fill="none" stroke="#5b655f" stroke-width="3"/>'));
-$('st-round').innerHTML=`<circle r="46" fill="#f7f7f3"/><circle r="40" fill="none" stroke="#cfd4cb"/><g transform="scale(1.05)">${arts.melo}</g>`;
+$('st-round').innerHTML=`<circle r="46" fill="#faf0dc"/><circle r="40" fill="none" stroke="#cfd4cb"/><g transform="scale(1.05)">${arts.melo}</g>`;
 let crowd=[];for(let i=0;i<24;i++){const k=Object.keys(arts);crowd.push([k[i%k.length],60+(i%8)*150+(i%2)*40,70+Math.floor(i/8)*130+(i%3)*12,1.3,i*23]);}
 $('cta-bg').innerHTML=scene('0 0 1200 400','#1f2e27',crowd);
 const words=['Μελομακάρονα','Κουραμπιέδες','Κουλουράκια','Τρουφάκια','Αμυγδαλωτά','Ταρτάκια φρούτων','Βουτήματα'],icons=['melo','kourab','twist','truffle','almond','tart','ring'];
-const once=words.map((w,i)=>`<span>${w}</span><svg viewBox="-48 -48 96 96"><circle r="44" fill="#f7f7f3" opacity=".2"/><g transform="scale(.8)">${arts[icons[i]]}</g></svg>`).join('');
+const once=words.map((w,i)=>`<span>${w}</span><svg viewBox="-48 -48 96 96"><circle r="44" fill="#faf0dc" opacity=".2"/><g transform="scale(.8)">${arts[icons[i]]}</g></svg>`).join('');
 $('marquee').innerHTML=once+once;
 
 const eur=n=>n.toLocaleString('el-GR',{style:'currency',currency:'EUR'});
@@ -108,23 +100,55 @@ document.addEventListener('click',e=>{
  if(d.view){view=d.view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===t));renderGrid();renderCart();}
  if(d.cat){filter=d.cat;renderFilters();renderGrid();$('filters').querySelector('[aria-pressed=true]').focus();}
  if(d.step){pick[d.id]=Math.max(1,(pick[d.id]||1)+Number(d.step));t.parentNode.querySelector('output').textContent=pick[d.id];}
- if(d.add){cart[d.add]=(cart[d.add]||0)+(pick[d.add]||1);$('sent').textContent='';renderCart();dropPastry();announce(`Προστέθηκε: ${products.find(p=>p.id===d.add).name}`);t.textContent='Προστέθηκε';setTimeout(()=>t.textContent='Προσθήκη',1200);}
+ if(d.add){cart[d.add]=(cart[d.add]||0)+(pick[d.add]||1);$('sent').textContent='';renderCart();openBox();announce(`Προστέθηκε: ${products.find(p=>p.id===d.add).name}`);t.textContent='Προστέθηκε';setTimeout(()=>t.textContent='Προσθήκη',1200);}
  if(d.remove){const n=products.find(p=>p.id===d.remove).name;delete cart[d.remove];renderCart();$('close').focus();announce(`Αφαιρέθηκε: ${n}`);}
 });
 $('open').onclick=$('cakebox').onclick=()=>$('drawer').showModal();
-// Κουτί ζαχαροπλαστείου δίπλα στο κουμπί. Σειρά: καπάκι, πάστα, πρόσοψη, ώστε η πάστα να φαίνεται πάνω από το ανοιχτό καπάκι και να χάνεται μέσα στο κουτί
+// Κουτί ζαχαροπλαστείου δίπλα στο κουμπί. Με την προσθήκη ανοίγει το καπάκι, και το προϊόν πετάει μέσα (fx.js)
 $('cakebox').innerHTML=`<g class="lid"><rect x="4" y="17" width="56" height="8" fill="#2b3f35" stroke="#b39460" stroke-width="1.5"/><rect x="29" y="17.75" width="6" height="6.5" fill="#b39460"/>
  <g fill="#c4a36c" stroke="#8a6c39"><path d="M32 17C26 8 17 10 20.5 15C22.5 18 29 18 32 17ZM32 17C38 8 47 10 43.5 15C41.5 18 35 18 32 17Z"/><rect x="29.8" y="14.3" width="4.4" height="4.4" rx="1.2" fill="#b39460"/></g></g>
- <g class="pastry"><g transform="translate(21.6 0) scale(1.3)"><rect y="4" width="16" height="10" rx="1" fill="#c08a45"/><rect y="7.5" width="16" height="1.8" fill="#f0dfae"/><rect y="11" width="16" height="1.5" fill="#f0dfae"/><rect y="2" width="16" height="3.4" rx="1.7" fill="#f4f1e8"/><circle cx="8" cy="1.6" r="2.2" fill="#8c2f3b"/></g></g>
  <g class="body"><rect x="6" y="24" width="52" height="28" fill="#22332b" stroke="#b39460" stroke-width="1.5"/><rect x="29" y="24.75" width="6" height="26.5" fill="#b39460"/></g>`;
-function dropPastry(){const b=$('cakebox');b.classList.remove('drop');b.getBoundingClientRect();b.classList.add('drop');}
+function openBox(){const b=$('cakebox');b.classList.remove('drop');b.getBoundingClientRect();b.classList.add('drop');}
 $('close').onclick=()=>$('drawer').close();
 $('apply').onsubmit=e=>{e.preventDefault();$('applied').textContent='Η αίτηση συμπληρώθηκε σωστά. Στο demo δεν αποστέλλεται.';};
 $('checkout').onsubmit=e=>{e.preventDefault();$('sent').textContent='Η φόρμα συμπληρώθηκε σωστά. Στο demo δεν αποστέλλεται.';};
 renderFilters();renderGrid();renderCart();
 addEventListener('resize',fillGrid);
 // Κορδέλες ανάμεσα στις ενότητες: απλώνονται όταν φανούν
-const bow='<svg viewBox="0 0 64 34"><g fill="#f7f7f3" stroke="#8a6c39" stroke-width="1.2"><path d="M30 18L23 32L27 30L29 33L33 19ZM34 18L41 32L37 30L35 33L31 19Z"/><path d="M32 17C22 3 5 7 10 17C13 24 25 21 32 17ZM32 17C42 3 59 7 54 17C51 24 39 21 32 17Z"/><rect x="28.5" y="13.5" width="7" height="7" rx="2"/></g></svg>';
+const bow='<svg viewBox="0 0 64 34"><g fill="#faf0dc" stroke="#8a6c39" stroke-width="1.2"><path d="M30 18L23 32L27 30L29 33L33 19ZM34 18L41 32L37 30L35 33L31 19Z"/><path d="M32 17C22 3 5 7 10 17C13 24 25 21 32 17ZM32 17C42 3 59 7 54 17C51 24 39 21 32 17Z"/><rect x="28.5" y="13.5" width="7" height="7" rx="2"/></g></svg>';
 const ribbons=document.querySelectorAll('.ribbon');ribbons.forEach(r=>r.innerHTML=bow);
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});ribbons.forEach(r=>io.observe(r));}
 else ribbons.forEach(r=>r.classList.add('on'));
+// Το εργαστήριο: οι φωτογραφίες εμφανίζονται διαδοχικά και γέρνουν προς το ποντίκι
+(()=>{const calm=()=>document.documentElement.classList.contains('still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if('IntersectionObserver' in window&&!calm()){
+  const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{const el=e.target;io.unobserve(el);
+   el.style.transitionDelay=i*.18+'s';el.classList.add('on');
+   el.addEventListener('transitionend',()=>el.style.transitionDelay='',{once:true});}),{threshold:.2});
+  document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('wait');io.observe(el);});
+ }
+ if(!matchMedia('(pointer:fine)').matches)return;
+ document.querySelectorAll('.thumbs figure').forEach(f=>{const ph=f.querySelector('.ph');
+  f.addEventListener('pointermove',e=>{if(calm())return;const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=Math.min(.5,(e.clientY-r.top)/ph.offsetHeight-.5);
+   ph.style.setProperty('--rx',(-y*9).toFixed(2)+'deg');ph.style.setProperty('--ry',(x*11).toFixed(2)+'deg');
+   ph.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');ph.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');});
+  f.addEventListener('pointerleave',()=>{ph.style.removeProperty('--rx');ph.style.removeProperty('--ry');});
+ });
+})();
+
+// Ωράριο: Δευτέρα έως Κυριακή. ['08:00','21:00'] για ανοιχτά, [] για κλειστά, null όσο δεν έχει δοθεί
+const HOURS=Array(7).fill(['09:00','22:00']);
+(()=>{const days=['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή'];
+ // ημέρα και ώρα Ελλάδας, όπου κι αν βρίσκεται ο επισκέπτης
+ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Athens'})),today=(now.getDay()+6)%7;
+ $('hours').innerHTML=days.map((d,i)=>{const h=HOURS[i],text=!h?'θα συμπληρωθεί':h.length?h.join(' – '):'Κλειστά';
+  return `<div${i===today?' class="today"':''}><dt>${d}</dt><dd>${text}</dd></div>`;}).join('');
+ const h=HOURS[today];if(!h)return;
+ const time=now.toTimeString().slice(0,5),open=h.length&&time>=h[0]&&time<h[1];
+ $('opennow').textContent=open?'Ανοιχτά τώρα':'Κλειστά τώρα';$('opennow').classList.toggle('open',!!open);$('opennow').hidden=false;
+})();
+// Ο χάρτης φορτώνει μόνο όταν το ζητήσει ο επισκέπτης
+$('showmap').onclick=()=>{const f=document.createElement('iframe');
+ f.title='Χάρτης: Εμμανουήλ Ρήγα 2, Ορεστιάδα';f.referrerPolicy='no-referrer-when-downgrade';
+ f.src='https://www.google.com/maps?q='+encodeURIComponent('Εμμανουήλ Ρήγα 2, Ορεστιάδα 682 00')+'&z=17&output=embed';
+ $('map').replaceChildren(f);f.focus();};

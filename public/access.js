@@ -21,10 +21,26 @@ const sizes=[100,115,130,150];
 function apply(){
  const size=sizes[prefs.size]||100;
  root.style.fontSize=size===100?'':size+'%';
- $('sizeval').textContent=size+'%';
+ document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.size)===(sizes[prefs.size]?prefs.size:0)));
+ $('themeswitch').setAttribute('aria-checked',!!prefs.dark);
  document.querySelectorAll('[data-pref]').forEach(b=>{const on=!!prefs[b.dataset.pref];root.classList.toggle(b.dataset.pref,on);b.setAttribute('aria-pressed',on);});
 }
 function save(){apply();try{localStorage.setItem('alsos_a11y',JSON.stringify(prefs));}catch{}dispatchEvent(new Event('resize'));}
+// Σκούρο / ανοιχτό θέμα: το νέο θέμα απλώνεται σε κύκλο από το σημείο που πατήσατε
+function toggle(pref,from){
+ const change=()=>{prefs[pref]=!prefs[pref];
+  // σκούρο θέμα και υψηλή αντίθεση δεν συνδυάζονται
+  if(prefs[pref]&&pref==='dark')prefs.contrast=false;
+  if(prefs[pref]&&pref==='contrast')prefs.dark=false;
+  save();};
+ if(pref!=='dark'||prefs.still||matchMedia('(prefers-reduced-motion:reduce)').matches){change();return;}
+ if(!document.startViewTransition){root.classList.add('theme-fade');change();setTimeout(()=>root.classList.remove('theme-fade'),450);return;}
+ const r=from.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(change).ready.then(()=>root.animate(
+  {clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${radius}px at ${x}px ${y}px)`]},
+  {duration:650,easing:'cubic-bezier(.22,.9,.3,1)',pseudoElement:'::view-transition-new(root)'}));
+}
 // Η μπάρα των cookies δεν πρέπει να κρύβει το κουμπί προσβασιμότητας ή το τέλος της σελίδας
 const room=()=>root.style.setProperty('--bar',$('consent').offsetHeight+'px');
 addEventListener('resize',room);
@@ -39,12 +55,9 @@ document.addEventListener('click',e=>{
  if('close' in d)t.closest('dialog').close();
  if(d.consent)consent(d.consent==='custom'?($('stats').checked?'all':'necessary'):d.consent);
  if(t.id==='a11yclose'){panel(false);$('a11ybtn').focus();}
- if('size' in d){prefs.size=(prefs.size+1)%sizes.length;save();}
- if(d.pref){prefs[d.pref]=!prefs[d.pref];
-  // σκούρο θέμα και υψηλή αντίθεση δεν συνδυάζονται
-  if(prefs[d.pref]&&d.pref==='dark')prefs.contrast=false;
-  if(prefs[d.pref]&&d.pref==='contrast')prefs.dark=false;
-  save();}
+ if('size' in d){prefs.size=Number(d.size);save();}
+ if(d.pref)toggle(d.pref,t);
+ if(t.id==='themeswitch')toggle('dark',t);
  if('reset' in d){prefs={size:0};save();}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('a11y').hidden){panel(false);$('a11ybtn').focus();}});
