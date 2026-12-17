@@ -63,36 +63,6 @@ addEventListener('load',scrolled);
 new MutationObserver(scrolled).observe(root,{attributes:true,attributeFilter:['class']});
 scrolled();
 
-// 3. Άχνη που πέφτει στα εποχικά και σκορπίζει στο πέρασμα του ποντικιού
-const season=q('.season'),canvas=document.createElement('canvas');
-canvas.className='snow';canvas.setAttribute('aria-hidden','true');season.append(canvas);
-const ctx=canvas.getContext('2d');let flakes=[],W=0,H=0,mx=-999,my=-999,snowing=0,seen=false;
-const sprite=document.createElement('canvas');sprite.width=sprite.height=32;
-const s=sprite.getContext('2d'),g=s.createRadialGradient(16,16,0,16,16,16);
-g.addColorStop(0,'#fff');g.addColorStop(.45,'#fff');g.addColorStop(.6,'rgba(176,156,116,.55)');g.addColorStop(1,'rgba(176,156,116,0)');
-s.fillStyle=g;s.fillRect(0,0,32,32);
-function size(){W=canvas.width=season.clientWidth;H=canvas.height=season.clientHeight;
- flakes=Array.from({length:Math.min(150,W/10|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*7,v:.4+Math.random()*1.1,t:Math.random()*6,dx:0,dy:0}));}
-function snow(){
- ctx.clearRect(0,0,W,H);
- if(!seen||calm()){snowing=0;return;}
- for(const f of flakes){
-  const ax=f.x-mx,ay=f.y-my,d=Math.hypot(ax,ay);
-  if(d<110&&d>0){const push=(110-d)/110*1.8;f.dx+=ax/d*push;f.dy+=ay/d*push;}
-  f.dx*=.93;f.dy*=.93;f.t+=.015;
-  f.x+=Math.sin(f.t)*.35+f.dx;f.y+=f.v+f.dy;
-  if(f.y>H+10){f.y=-10;f.x=Math.random()*W;}
-  ctx.drawImage(sprite,f.x-f.r,f.y-f.r,f.r*2,f.r*2);
- }
- snowing=requestAnimationFrame(snow);
-}
-const startSnow=()=>{if(seen&&!snowing&&!calm())snowing=requestAnimationFrame(snow);};
-size();addEventListener('resize',size);
-season.addEventListener('pointermove',e=>{const r=season.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
-season.addEventListener('pointerleave',()=>{mx=my=-999;});
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;startSnow();}).observe(season);
-new MutationObserver(startSnow).observe(root,{attributes:true,attributeFilter:['class']});
-
 // 4. Το προϊόν πετάει με καμπύλη στο κουτί
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-add]');if(!b||calm())return;
